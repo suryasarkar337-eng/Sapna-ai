@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d16">
+<title>SAPNA AI</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#100d16;--panel:#1b1522;--gold:#d8b56d;--muted:#b8adbf;--pink:#d98aa9}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 0,#38243c 0,#100d16 48%);color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:22px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+header{text-align:center;padding:18px 0 14px}
+.logo{width:94px;height:94px;border-radius:50%;margin:0 auto 12px;border:1px solid var(--gold);display:grid;place-items:center;background:linear-gradient(145deg,#3c263b,#17111d);box-shadow:0 0 34px #d8b56d30;font-size:38px}
+h1{margin:0;letter-spacing:4px;font-size:26px;color:var(--gold)} .tag{color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:6px}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:12px;color:#c9e7cf;font-size:12px;background:#18302280;padding:7px 12px;border-radius:20px}
+.dot{width:7px;height:7px;border-radius:50%;background:#65d58b}
+.card{background:#1b1522d9;border:1px solid #ffffff12;border-radius:20px;padding:16px;box-shadow:0 14px 40px #0005}
+.welcome{color:#f5e8d2;font-size:15px;line-height:1.6}.welcome small{display:block;color:var(--muted);margin-top:5px}
+.chat{flex:1;min-height:230px;max-height:42vh;overflow:auto;margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.msg{padding:11px 14px;border-radius:16px;max-width:88%;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.sapna{align-self:flex-start;background:#2a2031;border:1px solid #d8b56d30}
+.you{align-self:flex-end;background:#463047}
+.controls{display:flex;gap:9px;margin-top:12px}
+input{flex:1;min-width:0;background:#100d16;border:1px solid #514153;border-radius:14px;padding:13px;color:white;font-size:14px;outline:none}
+button{border:0;border-radius:14px;padding:12px 15px;font-weight:650;cursor:pointer}
+.send{background:var(--gold);color:#1a1420}.mic{background:#302238;color:#f3d9e7;border:1px solid #74536c}.voice{width:100%;margin-top:10px;background:linear-gradient(90deg,#9b577e,#d8b56d);color:#180f19;padding:14px}
+.note{font-size:11px;color:#a99eae;text-align:center;line-height:1.5;margin-top:15px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:#2b2231;color:#e8d6e2;border:1px solid #ffffff18;padding:8px 11px;font-size:12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="logo">🌸</div>
+ <h1>SAPNA AI</h1>
+ <div class="tag">YOUR PERSONAL AI COMPANION</div>
+ <div class="status"><span class="dot"></span> Ready to chat</div>
+</header>
+<section class="card welcome">
+ <strong>Namaste! Main Sapna hoon 🌸</strong>
+ <small>Hindi mein likho ya microphone dabakar bolo. Aaj kya baat karein?</small>
+ <div class="actions">
+  <button class="chip" onclick="quick('Mujhe ek motivational baat batao')">Motivation ✨</button>
+  <button class="chip" onclick="quick('Mere Instagram ke liye reel idea do')">Reel ideas 🎬</button>
+  <button class="chip" onclick="quick('Mujhe ek funny joke sunao')">Joke 😄</button>
+ </div>
+</section>
+<div class="chat" id="chat" aria-live="polite">
+ <div class="msg sapna">Hello! ❤️ Main Sapna hoon. Tum mujhse Hindi mein baat kar sakte ho.</div>
+</div>
+<section class="card">
+ <div class="controls">
+  <input id="input" placeholder="Sapna se kuch kaho..." autocomplete="off">
+  <button class="send" onclick="send()">Send</button>
+  <button class="mic" onclick="listen()" title="Speak">🎙️</button>
+ </div>
+ <button class="voice" onclick="speakLast()">🔊 Sapna ka jawab suno</button>
+</section>
+<div class="note">Demo version: voice input/output browser support par depend karta hai. Abhi replies demo-based hain; real AI chat ke liye secure AI backend/API connection add karna hoga. Apni API key is HTML file mein kabhi mat daalna.</div>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('input');
+let lastReply='Hello! Main Sapna hoon. Batao, aaj kya baat karein?';
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function quick(t){input.value=t;send();}
+function replyFor(t){
+ const s=t.toLowerCase();
+ if(s.includes('reel')||s.includes('instagram')||s.includes('youtube')) return 'Bilkul! 🎬 Ek short video idea: “Aaj ka ek chhota moment” — 3 quick clips, soft music aur end mein ek catchy line. Chaho toh main poori script bhi bana doon.';
+ if(s.includes('joke')||s.includes('funny')) return '😄 Teacher: Homework kahan hai? Student: Sir, homework toh kiya tha… par copy ghar par reh gayi aur yaad school mein!';
+ if(s.includes('motivat')) return '✨ Chhote-chhote steps bhi tumhe bade goal ke kareeb le jaate hain. Aaj bas ek kaam poora karo—kal ka raasta aur aasaan lagega.';
+ if(s.includes('naam')) return 'Mera naam Sapna AI hai 🌸 Tum mujhse Hindi mein baat kar sakte ho.';
+ if(s.includes('hello')||s.includes('hyy')||s.includes('hi')) return 'Hii! 🌸 Kya haal hai? Aaj ka din kaisa ja raha hai?';
+ return 'Achha, samajh gayi. 😊 Thoda aur batao—main tumhari baat dhyan se sun rahi hoon. (Yeh abhi demo reply hai; real AI connection baad mein add hoga.)';
+}
+function send(){const t=input.value.trim();if(!t)return;add(t,'you');input.value='';lastReply=replyFor(t);setTimeout(()=>{add(lastReply,'sapna');},250);}
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+function speak(text){if(!('speechSynthesis' in window)){alert('Is browser mein voice output supported nahi hai.');return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=1.02;u.pitch=1.22;speechSynthesis.speak(u);}
+function speakLast(){speak(lastReply);}
+function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Voice input ke liye Android Chrome mein microphone permission ke saath try karein.');return;}const r=new SR();r.lang='hi-IN';r.interimResults=false;r.onresult=e=>{input.value=e.results[0][0].transcript;send();};r.onerror=()=>alert('Mic kaam nahi kar raha. Browser microphone permission check karein.');r.start();}
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body></html>
